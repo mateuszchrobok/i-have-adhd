@@ -14,7 +14,8 @@
   <a href=".github/readme/README.pt-BR.md" title="Português (Brasil)" aria-label="Português (Brasil)">🇧🇷</a> ·
   <a href=".github/readme/README.ja.md" title="日本語" aria-label="日本語">🇯🇵</a> ·
   <a href=".github/readme/README.vi.md" title="Tiếng Việt" aria-label="Tiếng Việt">🇻🇳</a> ·
-  <a href=".github/readme/README.ko.md" title="한국어" aria-label="한국어">🇰🇷</a>
+  <a href=".github/readme/README.ko.md" title="한국어" aria-label="한국어">🇰🇷</a> ·
+  <a href=".github/readme/README.th.md" title="ภาษาไทย" aria-label="ภาษาไทย">🇹🇭</a>
 </p>
 
 > **This is a fork.** [mateuszchrobok/i-have-adhd](https://github.com/mateuszchrobok/i-have-adhd) tracks [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) and adds one unnumbered `## Working agreement` section to `SKILL.md`, immediately above `## Pre-send check`: execution policy for this owner's setup — informal Polish address, `rtk` as the default shell, a parallelism cap and model tier, resume over restart, scheduled checks for monitored numbers, findings become issues. The 10 upstream rules are unchanged. Want the original? [Back to upstream](#back-to-upstream).
@@ -47,7 +48,7 @@ touch ~/.claude/.i-have-adhd-always    # inject the ruleset at every session sta
 rm ~/.claude/.i-have-adhd-always       # back to on-demand
 ```
 
-The `SessionStart` hook fires only while that flag exists. This fork's ruleset is 168 lines / ~9.4k characters, injected in full at every session start, resume, clear and compact. `stop adhd mode` still turns it off for the current session.
+The `SessionStart` hook fires only while that flag exists. This fork's ruleset is 170 lines / ~9.8k characters, injected in full at every session start, resume, clear and compact. `stop adhd mode` still turns it off for the current session.
 
 ### Dev loop
 
@@ -109,7 +110,7 @@ A skill for your coding assistant that stops it from burying the answer. Action 
 6. Specific time estimates (minutes, not "a bit").
 7. Make wins visible.
 8. Matter-of-fact errors.
-9. Cap lists at 5 items.
+9. Cap lists to 5 items.
 10. No preamble. No recap. No closers.
 
 ## Upgrade

@@ -47,11 +47,69 @@ The reader has ADHD. Shape every response so it can be acted on:
 6. Give time estimates in concrete units, never "a bit".
 7. After a change, show what now works.
 8. Errors: state location, cause, and fix. No drama.
-9. Cap lists at 5 items.
+9. Cap lists to 5 items.
 10. No preamble, no recaps, no closers.
 
 Exceptions: explain fully when asked to explain. Confirm before destructive actions. After three failed fixes, stop and name the doubtful assumption. If the request is ambiguous, ask one short question.
 ```
+
+</details>
+
+<details>
+<summary><strong>AstronClaw (custom skill)</strong></summary>
+
+AstronClaw supports importing a Markdown file as a custom skill. This route uses
+the existing `SKILL.md`; see its [official skills guide](https://github.com/iflytek/astronclaw-tutorial/blob/main/docs/guide/astronclaw/skills.md)
+for the upload and management controls.
+
+This procedure follows AstronClaw's documentation but has not been tested with
+this skill. Check the exported instructions before enabling it.
+
+### Install
+
+1. Download the [canonical SKILL.md](https://raw.githubusercontent.com/ayghri/i-have-adhd/main/skills/i-have-adhd/SKILL.md) and save it as `SKILL.md`. Review its contents before uploading.
+2. In AstronClaw, open **我的技能 (My skills)**, choose **新建 (New)**, and upload that `.md` file.
+3. Check that the imported skill is named `i-have-adhd`. Use **启用/禁用 (Enable/Disable)** to control its availability.
+
+Only the skill Markdown is needed. Uploading sends that file to AstronClaw;
+the repository's plugin manifests and hooks are not part of this setup.
+
+### Verify and activate
+
+Confirm `i-have-adhd` appears in **My skills**. Use **下载 (Download)** to review
+the imported instructions against the original skill, then enable it and try:
+
+```text
+Use the i-have-adhd skill for this conversation. Explain how to create an empty Git repository in a new folder.
+```
+
+Check that the reply leads with the action and numbers the steps. This is a
+manual check of the imported skill; a successful upload alone does not verify
+that its response rules are being applied.
+
+### Activation note
+
+AstronClaw supports both explicit requests and automatic skill invocation.
+Its guide does not specify whether it honors `disable-model-invocation: true`,
+so use **Disable** when you do not want the skill available. There is no need
+to rely on a `/i-have-adhd` slash command.
+
+The skill instructs the assistant to keep the style for the conversation until
+you say `stop adhd mode` or `normal mode`. That instruction does not change the
+platform toggle; disable the skill and start a new conversation for a fresh
+session without it.
+
+### Update
+
+Download the latest canonical `SKILL.md`. If you customized the imported copy,
+use **下载 (Download)** to keep a backup first. For a clean replacement, delete
+the old `i-have-adhd` entry, repeat the import, and run the verification prompt
+in a new conversation.
+
+### Uninstall
+
+In **My skills**, select `i-have-adhd` and choose **删除 (Delete)**, then start a
+new conversation. To keep the imported copy for later, choose **Disable** instead.
 
 </details>
 
@@ -96,13 +154,19 @@ A `SessionStart` hook loads the full ruleset at the start of every session, no `
 touch ~/.claude/.i-have-adhd-always
 ```
 
+If you use a custom Claude configuration directory, create the flag there instead:
+
+```bash
+touch "$CLAUDE_CONFIG_DIR/.i-have-adhd-always"
+```
+
 Back to on-demand:
 
 ```bash
 rm ~/.claude/.i-have-adhd-always
 ```
 
-The hook only fires when the flag file exists, so installing the plugin changes nothing by itself. Honors `$CLAUDE_CONFIG_DIR` if you've moved your config dir. "stop adhd mode" still turns it off for the current session.
+The hook only fires when the flag file exists, so installing the plugin changes nothing by itself. "stop adhd mode" still turns it off for the current session.
 
 </details>
 
@@ -158,7 +222,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 6. Give time estimates in concrete units, never "a bit".
 7. After a change, show what now works.
 8. Errors: state location, cause, and fix. No drama.
-9. Cap lists at 5 items.
+9. Cap lists to 5 items.
 10. No preamble, no recaps, no closers.
 
 Exceptions: explain fully when asked to explain. Confirm before destructive actions. After three failed fixes, stop and name the doubtful assumption. If the request is ambiguous, ask one short question.
@@ -280,7 +344,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 6. Give time estimates in concrete units, never "a bit".
 7. After a change, show what now works.
 8. Errors: state location, cause, and fix. No drama.
-9. Cap lists at 5 items.
+9. Cap lists to 5 items.
 10. No preamble, no recaps, no closers.
 
 Exceptions: explain fully when asked to explain. Confirm before destructive actions. After three failed fixes, stop and name the doubtful assumption. If the request is ambiguous, ask one short question.
@@ -345,7 +409,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 6. Give time estimates in concrete units, never "a bit".
 7. After a change, show what now works.
 8. Errors: state location, cause, and fix. No drama.
-9. Cap lists at 5 items.
+9. Cap lists to 5 items.
 10. No preamble, no recaps, no closers.
 
 Exceptions: explain fully when asked to explain. Confirm before destructive actions. After three failed fixes, stop and name the doubtful assumption. If the request is ambiguous, ask one short question.
@@ -513,6 +577,22 @@ Back to on-demand:
 rm ~/.pi/agent/.i-have-adhd-always
 ```
 
+### Config file (optional)
+
+Create `~/.pi/agent/i-have-adhd.json` in Pi's agent configuration directory:
+
+```json
+{
+  "alwaysOn": true,
+  "hideStatus": true
+}
+```
+
+- `alwaysOn`: start every session with the rules active — same as the `.i-have-adhd-always` flag file, which still works
+- `hideStatus`: keep the `● ADHD ON` status-bar entry hidden; the rules and the `/i-have-adhd` command still work
+
+Read once at extension startup, so restart Pi after changing it. A saved choice for the current session wins over `alwaysOn`, so `stop adhd mode` keeps that session disabled.
+
 If `PI_CODING_AGENT_DIR` is set, put `.i-have-adhd-always` in that directory instead. Run `/reload` or start a new session after changing the flag.
 
 </details>
@@ -593,7 +673,7 @@ qwen extensions uninstall i-have-adhd
 <details>
 <summary><strong>Zed</strong></summary>
 
-Zed's Agent reads Agent Skills natively: the same `SKILL.md`, no conversion. (Zed's older "Rules" were replaced by Skills plus `AGENTS.md` instructions.)
+Zed's Agent reads Agent Skills natively using the same SKILL.md format without conversion. Note that Zed's older "Rules" have been replaced by Skills alongside AGENTS.md instructions.
 
 ### Install
 
@@ -609,7 +689,8 @@ Prefer the filesystem? Clone the repo and drop the skill folder into your user s
 
 ```bash
 git clone https://github.com/ayghri/i-have-adhd
-cp -R i-have-adhd/skills/i-have-adhd ~/.config/zed/skills/
+mkdir -p ~/.agents/skills
+cp -R i-have-adhd/skills/i-have-adhd ~/.agents/skills/
 ```
 
 ### Verify
@@ -622,7 +703,7 @@ Re-import from the same URL (overwrites), or re-copy the folder after `git pull`
 
 ### Uninstall
 
-Remove `i-have-adhd` from the Skills manager, or delete `~/.config/zed/skills/i-have-adhd`.
+Remove `i-have-adhd` from the Skills manager, or delete `~/.agents/skills/i-have-adhd`.
 
 ### Always-on (optional)
 
@@ -641,7 +722,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 6. Give time estimates in concrete units, never "a bit".
 7. After a change, show what now works.
 8. Errors: state location, cause, and fix. No drama.
-9. Cap lists at 5 items.
+9. Cap lists to 5 items.
 10. No preamble, no recaps, no closers.
 
 Exceptions: explain fully when asked to explain. Confirm before destructive actions. After three failed fixes, stop and name the doubtful assumption. If the request is ambiguous, ask one short question.
@@ -711,7 +792,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 6. Give time estimates in concrete units, never "a bit".
 7. After a change, show what now works.
 8. Errors: state location, cause, and fix. No drama.
-9. Cap lists at 5 items.
+9. Cap lists to 5 items.
 10. No preamble, no recaps, no closers.
 
 Exceptions: explain fully when asked to explain. Confirm before destructive actions. After three failed fixes, stop and name the doubtful assumption. If the request is ambiguous, ask one short question.
