@@ -42,8 +42,8 @@ class WorkingAgreementTest(unittest.TestCase):
         self.assertEqual(SKILL.read_bytes(), MIRROR.read_bytes())
 
     def test_numbered_rules_still_stop_at_ten(self):
-        # README.md and five translations claim "10 rules"; an 11th numbered
-        # heading would falsify all six.
+        # README.md and six translations claim "10 rules"; an 11th numbered
+        # heading would falsify all seven.
         body = SKILL.read_text(encoding="utf-8")
         self.assertIn("### 10. ", body)
         self.assertNotIn("### 11.", body)
