@@ -29,17 +29,17 @@ Then read `AGENTS.md`, `skills/i-have-adhd/SKILL.md`, `CONTRIBUTING.md` and `hoo
 | `name` reads `i-have-adhd` in every manifest | runtimes disagree about what is installed | descriptions are per-runtime by design (`plugin.json:3` Antigravity, `.claude-plugin/plugin.json:4` Claude Code, `gemini-extension.json:4` Gemini CLI, `qwen-extension.json:4` Qwen Code) — never homogenize them |
 | one version identical across the six versioned manifests | runtimes report different versions | bump all six in one commit; agreement is checked by `tests/test_fork_deltas.py` and by `claude plugin tag`, not by `validate` |
 
-## Verify: command, and when it is required
+## Verify: run all five, every time
 
-| Command | Required when | Time |
+| Command | What it guards | Time |
 | --- | --- | --- |
-| `cmp skills/i-have-adhd/SKILL.md .cursor/skills/i-have-adhd/SKILL.md` | any `SKILL.md` edit, no exceptions | <0.01s |
+| `cmp skills/i-have-adhd/SKILL.md .cursor/skills/i-have-adhd/SKILL.md` | `SKILL.md` and its `.cursor` mirror | <0.01s |
 | `python3 -m unittest discover -s tests` | `skills/i-have-adhd/SKILL.md`, `hooks/**`, `scripts/**`, `extensions/**`, `.opencode/**`, `tests/**`, any manifest | 0.5s |
 | `python3 scripts/run_evals.py validate` | `evals/**`, `scripts/run_evals.py` | 0.04s |
 | `claude plugin validate .` | `.claude-plugin/**` only — it reads nothing else (a `hooks.json` with `"hooks":"not-an-array"` passes) | 0.35s |
 | `bun scripts/check_context_compat.ts` | `extensions/**` — it imports `extensions/context-compat` and nothing else | 0.02s |
 
-All five together take about one second, so run all five rather than choosing. `hooks/**` is really guarded by `tests/test_always_on_hooks.py`; `package.json` by `scripts/check_pi_extension.py` in CI (`pi-load-check.yml`). Report the exact command and its real output; "should pass" is not a result.
+All five together take about one second, so run all five on every change rather than choosing by the table; the table says what a failure points at, not when to skip. The only acceptable skip is a gate that cannot run (e.g. `bun` missing): name it and say why. This is stricter than `AGENTS.md:66` ("Run only checks relevant to the change") on purpose: that line is upstream text and stays as is, and in this fork the rule here wins. `hooks/**` is really guarded by `tests/test_always_on_hooks.py`; `package.json` by `scripts/check_pi_extension.py` in CI (`pi-load-check.yml`). Report the exact command and its real output; "should pass" is not a result.
 
 `python3 scripts/run_evals.py run` costs provider money — ask first. Keep the runner isolation in `evals/runners.example.json` (`--setting-sources ""` for claude, `--ignore-user-config --ephemeral` for codex) and the explicit `--model` pin, or the always-on flag injects the ruleset into the BASELINE arm. `run` is resumable: rerun the same command after a network failure and completed `(case, trial, condition, runner)` rows are skipped, 2 retries per call.
 
